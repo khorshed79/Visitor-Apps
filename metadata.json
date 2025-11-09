@@ -1,0 +1,7 @@
+{
+  "name": "Jabed Agro Visitor Management",
+  "description": "A modern, user-friendly Visitor Management App for Jabed Agro Food Processing Limited to manage visitor entry, exit, time tracking, and reporting.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

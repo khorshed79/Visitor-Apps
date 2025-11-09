@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jabed Agro Visitor Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                light: '#22c55e', // green-500
+                DEFAULT: '#16a34a', // green-600
+                dark: '#15803d', // green-700
+              },
+              secondary: {
+                light: '#38bdf8', // sky-400
+                DEFAULT: '#0ea5e9', // sky-500
+                dark: '#0284c7', // sky-600
+              },
+              'base-100': 'hsl(0 0% 100%)',
+              'base-200': 'hsl(240 5% 96%)',
+              'base-300': 'hsl(240 6% 90%)',
+              'base-content': 'hsl(240 10% 4%)',
+              'base-100-dark': 'hsl(240 10% 15%)',
+              'base-200-dark': 'hsl(240 10% 12%)',
+              'base-300-dark': 'hsl(240 5% 7%)',
+              'base-content-dark': 'hsl(0 0% 98%)',
+            },
+          },
+        },
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@heroicons/react/": "https://aistudiocdn.com/@heroicons/react@^2.2.0/",
+    "recharts": "https://aistudiocdn.com/recharts@^3.3.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0"
+  }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<style>
+  html {
+    /* Set a smaller base font size to make UI more compact */
+    font-size: 14px;
+  }
+
+  @media print {
+    @page {
+        size: A4;
+        margin: 1.5cm;
+    }
+
+    body {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    body * {
+      visibility: hidden;
+    }
+    
+    #printable-content, #printable-content *, 
+    #printable-summary, #printable-summary * {
+        visibility: visible;
+    }
+    
+    #printable-content, #printable-summary {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+    
+    /* Styles for Employee Summary print */
+    #printable-summary {
+        font-size: 10pt;
+    }
+    #printable-summary table {
+        width: 100%;
+        border-collapse: collapse;
+        color: black;
+    }
+    #printable-summary th, #printable-summary td {
+        border: 1px solid #999;
+        padding: 6px;
+    }
+    #printable-summary thead {
+        background-color: #e0e0e0 !important;
+    }
+    #printable-summary .text-center { text-align: center; }
+    #printable-summary .font-bold { font-weight: bold; }
+    #printable-summary .font-semibold { font-weight: 600; }
+    #printable-summary .text-green-600 { color: #16a34a !important; }
+    #printable-summary .text-red-600 { color: #dc2626 !important; }
+    #printable-summary .text-orange-600 { color: #f97316 !important; }
+    
+    /* Minimal styles for visitor history print */
+    #printable-content {
+        font-size: 9pt;
+    }
+    #printable-content table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    #printable-content th, #printable-content td {
+        border: 1px solid #ccc;
+        padding: 4px;
+    }
+
+    .no-print {
+      display: none !important;
+    }
+  }
+
+
+  /* Toast Animations */
+  @keyframes toast-in-right {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes toast-fade-out {
+    to {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+  }
+
+  /* KBD styling */
+  kbd {
+    background-color: #eee;
+    border-radius: 3px;
+    border: 1px solid #b4b4b4;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, .2), 0 2px 0 0 rgba(255, 255, 255, .7) inset;
+    color: #333;
+    display: inline-block;
+    font-size: .85em;
+    font-weight: 700;
+    line-height: 1;
+    padding: 2px 4px;
+    white-space: nowrap;
+  }
+  .dark kbd {
+    background-color: #333;
+    border-color: #555;
+    box-shadow: 0 1px 1px rgba(255, 255, 255, .2), 0 2px 0 0 rgba(0, 0, 0, .7) inset;
+    color: #eee;
+  }
+</style>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
